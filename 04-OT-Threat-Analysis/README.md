@@ -1,18 +1,17 @@
 # OT Threat Analysis
 
-This section examines threats and attack techniques relevant to industrial control systems and critical infrastructure, with emphasis on operational impact and defensive lessons.
+In this section, I look at cyber threats and attacks that can affect OT systems and critical infrastructure. I will focus on understanding how attacks happen and what can be done to protect systems.
 
 ## Topics
-- Publicly documented OT/ICS incidents
-- Threat scenarios and attack techniques
-- MITRE ATT&CK for ICS mapping where relevant
-- Potential impact on safety, availability and operations
-- Detection opportunities and defensive recommendations
-- Source quality and analytical limitations
+- Public OT/ICS cyberattacks
+- Common threats and attack methods
+- MITRE ATT&CK for ICS
+- Possible effects on safety and operations
+- How attacks can be detected
+- Security measures and lessons learned
 
-## Documentation status
-Incident studies will be based on public sources or clearly identified training scenarios. No live-target exploitation or sensitive operational details will be published.
+## What I plan to add
 
-## Documentation principles
-Projects in this section will state their context, scope, method, evidence, findings, limitations and references where applicable. Practical work, lab exercises, academic analysis and planned work will be identified separately.
+I will use public information and training exercises as sources. I will explain whether an example is based on a real incident or a lab scenario.
 
+I will not share sensitive information or details that could put real systems at risk.
