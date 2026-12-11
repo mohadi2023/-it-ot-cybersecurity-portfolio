@@ -1,18 +1,18 @@
 # OT Asset and Risk Management
 
-This section covers methods for identifying, classifying and assessing OT assets and the risks that may affect safe and reliable operations.
+In this section, I focus on how to identify OT assets and understand why they are important. I will also look at how risks can affect systems and daily operations.
 
 ## Topics
-- Asset identification and inventory principles
-- Asset classification, criticality and dependencies
-- Threats, vulnerabilities and consequences
-- Risk assessment methodology and prioritisation
-- Risk treatment and residual risk
-- Assumptions, evidence and limitations
+- What is an OT asset?
+- Asset lists and asset classification
+- Understanding which assets are most important
+- Threats and vulnerabilities
+- Risk assessments
+- Risk levels and prioritisation
+- Ways to reduce or manage risks
 
-## Documentation status
-Planned structure. Any examples based on fictional or simulated environments will be labelled accordingly.
+## What I plan to add
 
-## Documentation principles
-Projects in this section will state their context, scope, method, evidence, findings, limitations and references where applicable. Practical work, lab exercises, academic analysis and planned work will be identified separately.
+I will share relevant study projects and exercises. If I use a fictional water supply company or a simulated environment, I will make that clear.
 
+I will explain the method I used, the results and what I learned.
