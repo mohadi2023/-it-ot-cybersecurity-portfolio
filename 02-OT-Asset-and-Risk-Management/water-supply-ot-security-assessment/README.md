@@ -24,6 +24,7 @@ The project is documented in the following files:
 
 | Document | Description |
 |---|---|
+| [OT Network Architecture](./ot-architecture.md) | Overview of the simulated network zones, Purdue levels, devices and connections. |
 | [Asset Inventory](./asset-inventory.md) | Overview of the identified IT and OT assets, their functions, network areas and available information. |
 | [Risk Assessment](./risk-assessment.md) | Assessment of the main cybersecurity risks identified in the fictional water supply environment. |
 | [Network Segmentation and Access Control](./network-segmentation.md) | ACL configuration, network access rules, verification tests and their limitations. |
