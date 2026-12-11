@@ -32,6 +32,10 @@ The ACL contains these rules:
 
 The ACL was applied inbound on `GigabitEthernet0/0`, which has the address `192.168.10.1/24`.
 
+The screenshot below shows the ACL configuration and its application to the interface.
+
+![IT-to-OT ACL configuration](./images/02_ACL-konfiguration.png)
+
 This means traffic entering the router from the IT network is checked against the ACL. The two deny rules specifically block traffic from the IT subnet to the two listed OT subnets.
 
 ## 2. Allowing selected communication between OT networks
@@ -50,6 +54,10 @@ The ACL was applied inbound on `GigabitEthernet0/1`, which has the address `192.
 
 The order of the rules is important. The Historian exception is placed before the broader deny rule. This allows the specified Historian host to communicate with the Pump Station OT subnet, while other traffic from the Waterworks OT subnet to that subnet is denied.
 
+The screenshot shows the ACL configuration and its application to the router interface.
+
+![Waterworks-to-Pump-Station ACL configuration](./images/06_ACL_OT-segmentering.png)
+
 ## 3. Verification and test results
 
 The configuration was checked using `show access-lists` and `show ip interface`. The interface output confirmed that the ACLs were applied inbound on the intended router interfaces.
@@ -63,6 +71,10 @@ The following connectivity tests were performed in Packet Tracer:
 | Historian (192.168.30.30) to Pump Station PLC (192.168.40.10) | Successful; 4 packets received | The selected Historian-to-Pump-Station communication was allowed |
 
 The ACL counters provided additional evidence:
+
+The following screenshot shows the ACL match counter for the permitted Historian traffic.
+
+![Historian ACL match counter](./images/07_ACL-trafikmatch-verifikation.png)
 
 - `BLOCK-IT-TO-OT`: 4 matches on the deny rule for the Waterworks OT subnet and 8 matches on the deny rule for the Pump Station OT subnet.
 - `WW-TO-PS-OT`: 4 matches on the permit rule for Historian host `192.168.30.30`.
@@ -83,6 +95,18 @@ The tests demonstrate three things in this simulation:
 - The tests cover only the IP addresses and communication paths listed above. They do not verify every possible source, destination, protocol or service.
 - The ACLs include a final `permit ip any any` rule. This permits traffic that does not match the earlier rules, so the configuration should not be described as a default-deny policy.
 - The successful test was to Pump Station PLC address `192.168.40.10`. The screenshots do not establish that all Pump Station devices or services are reachable from the Historian.
+
+The screenshots below provide examples of the blocked IT-to-OT tests and the successful Historian-to-Pump-Station test.
+
+![IT client blocked from reaching the PLC](./images/03_ACL-test-blokeret.png)
+
+![IT client blocked from reaching the Pump Station HMI](./images/05_ACL-test-blokeret-HMI.png)
+
+![Historian communication with Pump Station PLC allowed](./images/04_OT-kommunikation-efter-ACL.png)
+
+The IT-to-OT ACL match counters are also shown below.
+
+![IT-to-OT ACL match counters](./images/08_ACL-IT-OT-verifikation.png)
 - The screenshots show ACL configuration, interface application, ping results and ACL match counters. They do not provide a complete review of all router configurations or a full security assessment.
 
 ## What I learned
