@@ -18,6 +18,16 @@ The main goals were to:
 - Identify important OT assets and possible security risks.
 - Configure and test Access Control Lists (ACLs) to control traffic between network areas.
 
+## Project documentation
+
+The project is documented in the following files:
+
+| Document | Description |
+|---|---|
+| [Asset Inventory](./asset-inventory.md) | Overview of the identified IT and OT assets, their functions, network areas and available information. |
+| [Risk Assessment](./risk-assessment.md) | Assessment of the main cybersecurity risks identified in the fictional water supply environment. |
+| [Network Segmentation and Access Control](./network-segmentation.md) | ACL configuration, network access rules, verification tests and their limitations. |
+
 ## The simulated water supply
 
 The network topology below shows the simulated water supply network created in Cisco Packet Tracer.
