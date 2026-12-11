@@ -10,11 +10,21 @@ The assessment identifies three possible manipulation-related risks in the simul
 
 ## Assessment method
 
-The spreadsheet uses five scoring fields labelled **D, R, E, A and D**. Each field is scored from 1 to 10. The overall risk score is calculated as the average of the five values:
+The assessment uses the **DREAD risk assessment model**. DREAD is a way to rate and compare security threats using five criteria. Each criterion is given a score from 1 to 10, where a higher score means a higher level of concern.
 
-**Risk score = (D + R + E + A + D) / 5**
+| Letter | Criterion | Meaning |
+|---|---|---|
+| D | Damage | How much damage could the threat cause? |
+| R | Reproducibility | How easily can the attack be repeated? |
+| E | Exploitability | How easy is it to carry out the attack? |
+| A | Affected users | How many users or people could be affected? |
+| D | Discoverability | How easy is it to find the vulnerability or weakness? |
 
-The original spreadsheet does not provide definitions for the individual scoring fields, so I have kept the labels as they appear in the source rather than assigning meanings that are not documented.
+The overall score is calculated as the average of the five values:
+
+**DREAD score = (Damage + Reproducibility + Exploitability + Affected users + Discoverability) / 5**
+
+The result is a score between 1 and 10. A higher score indicates a more serious threat in this assessment.
 
 ## Risk overview
 
@@ -32,7 +42,7 @@ The original spreadsheet does not provide definitions for the individual scoring
 
 The Packet Tracer tests showed that some traffic was blocked, but the results were not the same for all tested destinations.
 
-| Scoring field | D | R | E | A | D |
+| Scoring field | Damage | Reproducibility | Exploitability | Affected users | Discoverability |
 |---|---:|---:|---:|---:|---:|
 | Score | 8 | 7 | 6 | 8 | 7 |
 
@@ -46,7 +56,7 @@ The Packet Tracer tests showed that some traffic was blocked, but the results we
 
 This risk was identified from the system design. The simulation did not demonstrate a compromise of a PLC or HMI.
 
-| Scoring field | D | R | E | A | D |
+| Scoring field | Damage | Reproducibility | Exploitability | Affected users | Discoverability |
 |---|---:|---:|---:|---:|---:|
 | Score | 9 | 6 | 7 | 8 | 7 |
 
@@ -60,7 +70,7 @@ This risk was identified from the system design. The simulation did not demonstr
 
 ACL rules were implemented in the Packet Tracer model. However, the test results show that the rules should be reviewed and further restricted before they can be considered fully verified.
 
-| Scoring field | D | R | E | A | D |
+| Scoring field | Damage | Reproducibility | Exploitability | Affected users | Discoverability |
 |---|---:|---:|---:|---:|---:|
 | Score | 8 | 7 | 6 | 7 | 7 |
 
