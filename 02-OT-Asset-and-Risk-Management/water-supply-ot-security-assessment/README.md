@@ -20,6 +20,12 @@ The main goals were to:
 
 ## The simulated water supply
 
+The network topology below shows the simulated water supply network created in Cisco Packet Tracer.
+
+![Water Supply Network Topology](./images/01A_OT_Topologi.png)
+
+
+
 The fictional company consists of two locations:
 
 - **Waterworks:** Treats the water and contains parts of the OT environment.
