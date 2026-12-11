@@ -1,18 +1,17 @@
 # OT Architecture
 
-This section documents my understanding and analysis of industrial and operational technology architectures, initially in the context of water supply.
+In this section, I share what I learn about OT systems and how they are built and connected. My first focus is on examples related to water supply.
 
 ## Topics
-- OT/IT context and system boundaries
-- Purdue model and architectural layers
+- The difference between IT and OT
+- The Purdue model
 - Zones and conduits
-- Network segmentation and security boundaries
-- Communication flows and communication matrices
-- Architecture assumptions, design decisions and validation
+- Network segmentation
+- Communication between OT systems
+- Basic OT network design
 
-## Documentation status
-Planned structure. Individual case studies will be added when the underlying work has been completed and reviewed.
+## What I plan to add
 
-## Documentation principles
-Projects in this section will state their context, scope, method, evidence, findings, limitations and references where applicable. Practical work, lab exercises, academic analysis and planned work will be identified separately.
+I will add study projects, diagrams and lab work as I complete them. I will explain what I have done and what I have learned from each project.
 
+All examples will be based on test or fictional environments, unless the information is safe to share publicly.
