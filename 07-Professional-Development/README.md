@@ -1,17 +1,17 @@
 # Professional Development
 
-This section tracks my ongoing development in IT/OT cybersecurity and related professional skills.
+This section is about my development and learning within IT/OT cybersecurity.
 
 ## Topics
-- Learning objectives and roadmap
-- Courses and structured learning
-- Certifications actually achieved
+- My learning goals
+- Courses and training
+- Certifications
 - Technical skills and tools
-- Reflections and next development goals
+- Areas I want to improve
+- My future career goals
 
-## Documentation status
-Course attendance, course completion and awarded certifications will be distinguished clearly. Planned learning will not be presented as completed.
+## What I plan to add
 
-## Documentation principles
-Projects in this section will state their context, scope, method, evidence, findings, limitations and references where applicable. Practical work, lab exercises, academic analysis and planned work will be identified separately.
+I will keep this section updated as I complete courses, gain new skills and work towards certifications.
 
+I will make a clear difference between courses I have completed, certifications I have achieved and things I plan to study in the future.
