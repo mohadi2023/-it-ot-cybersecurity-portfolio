@@ -1,18 +1,16 @@
 # OT Security Engineering
 
-This section records technical security concepts and practical exercises relevant to protecting OT environments while respecting availability, safety and operational constraints.
+This section is about technical security in OT environments. I will share what I learn about protecting OT networks and systems, including practical exercises in test environments.
 
 ## Topics
-- OT network security and segmentation
-- Industrial protocols and communication security
-- Secure remote access principles
-- Monitoring, logging and detection concepts
-- Security controls and defensive configurations
-- Controlled lab exercises and validation
+- OT network security
+- Network segmentation
+- Industrial protocols
+- Secure remote access
+- Monitoring and logging
+- Security controls
+- Lab exercises and testing
 
-## Documentation status
-Only controls actually implemented or tested will be described as implemented or tested. Conceptual designs will be labelled as analysis or proposals.
+## What I plan to add
 
-## Documentation principles
-Projects in this section will state their context, scope, method, evidence, findings, limitations and references where applicable. Practical work, lab exercises, academic analysis and planned work will be identified separately.
-
+I will add examples when I have completed the work. I will be clear about the difference between something I have tested and something I have only studied or suggested as a possible solution.
