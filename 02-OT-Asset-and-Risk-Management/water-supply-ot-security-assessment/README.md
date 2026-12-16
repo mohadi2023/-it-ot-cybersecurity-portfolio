@@ -1,57 +1,56 @@
 # OT Cybersecurity Assessment – Water Supply Simulation
 
-## Project overview
+## About the project
 
-This project was completed as part of my IT/OT cybersecurity elective. I used a fictional water supply company called **Solby Vandforsyning** to explore how network segmentation can help reduce cybersecurity risks in an OT environment.
+I worked on this project as part of my IT/OT cybersecurity elective. I used a fictional water supply company called **Solby Vandforsyning** to learn more about OT networks, asset management, network segmentation and cybersecurity risks.
 
-The project was built and tested in **Cisco Packet Tracer**. It gave me the opportunity to work with a simple OT network, identify important assets and risks, and test selected network access rules.
+I built the network in **Cisco Packet Tracer**. This gave me a chance to work with a simple example of an OT environment, configure router ACLs and test some of the communication paths.
 
-> **Important:** Solby Vandforsyning is a fictional case. The network is a simplified simulation and does not represent a real water supply or a complete industrial control system.
+The project is a learning exercise. It does not represent a real water utility or a complete industrial control system.
 
-## Project goals
+## What I wanted to learn
 
-The main goals were to:
+During the project, I wanted to get a better understanding of:
 
-- Understand how IT and OT networks can be separated.
-- Build a simple network model for a water supply.
-- Use the Purdue Model and ideas from IEC 62443 as part of the network design.
-- Identify important OT assets and possible security risks.
-- Configure and test Access Control Lists (ACLs) to control traffic between network areas.
+- How IT and OT networks can be separated.
+- How the Purdue Model can be used to organise systems by their function.
+- Which assets are important in a small water supply environment.
+- How ACLs can be used to control traffic between network areas.
+- How network design and access paths can affect cybersecurity risks.
 
 ## Project documentation
 
-The project is documented in the following files:
+I have documented the work in these files:
 
-| Document | Description |
+| Document | What it covers |
 |---|---|
-| [OT Network Architecture](./ot-architecture.md) | Overview of the simulated network zones, Purdue levels, devices and connections. |
-| [Asset Inventory](./asset-inventory.md) | Overview of the identified IT and OT assets, their functions, network areas and available information. |
-| [Security Recommendations](./security-recommendations.md) | Proposed security measures linked to the risks identified in the study case. |
-| [Risk Assessment](./risk-assessment.md) | Assessment of the main cybersecurity risks identified in the fictional water supply environment. |
-| [Network Segmentation and Access Control](./network-segmentation.md) | ACL configuration, network access rules, verification tests and their limitations. |
+| [OT Network Architecture](./ot-architecture.md) | The network layout, zones, devices and how I used the Purdue Model. |
+| [Asset Inventory](./asset-inventory.md) | The 14 assets included in the simulation and the information available about them. |
+| [Network Segmentation and Access Control](./network-segmentation.md) | The ACL rules I configured, the tests I carried out and the limitations I found. |
+| [Original DREAD Risk Assessment](./risk-assessment.md) | The DREAD assessment from the original elective project. |
+| [Supplementary Likelihood × Consequence Assessment](./risk-assessment-likelihood-consequence.md) | A separate 5 × 5 assessment added later using the method from IT Security Governance. |
+| [Security Recommendations](./security-recommendations.md) | Improvements I identified while working with the risks and network design. |
 
 ## The simulated water supply
 
-The network topology below shows the simulated water supply network created in Cisco Packet Tracer.
+The topology below shows the network I built in Cisco Packet Tracer.
 
 ![Water Supply Network Topology](./images/01A_OT_Topologi.png)
 
+The fictional company has two locations:
 
+- **Waterworks:** Represents the waterworks and some of its OT systems.
+- **Pump Station:** Represents a separate pump station in the water supply network.
 
-The fictional company consists of two locations:
+The simulation includes examples of IT and OT equipment:
 
-- **Waterworks:** Treats the water and contains parts of the OT environment.
-- **Pump station:** Helps move water through the supply system.
+- PLCs to represent process control.
+- HMIs to represent operator monitoring and interaction.
+- A Historian to represent collection of operational data.
+- A sensor and an actuator to represent field equipment.
+- IT workstations for office tasks.
 
-The model includes examples of common IT and OT equipment, such as:
-
-- PLCs, used to control processes.
-- HMIs, used to monitor and operate equipment.
-- A Historian, used to collect operational data.
-- A water level sensor, used to represent a process measurement.
-- IT workstations for normal office tasks.
-
-The network is divided into four areas:
+I divided the network into four areas:
 
 | Network area | Purpose |
 |---|---|
@@ -60,72 +59,53 @@ The network is divided into four areas:
 | Waterworks OT | OT systems at the waterworks |
 | Pump Station OT | OT systems at the pump station |
 
-## Network segmentation
+## Network segmentation and testing
 
-I created the network model in Cisco Packet Tracer and used router ACLs to control which network areas could communicate.
+I configured router ACLs to control selected traffic between the network areas.
 
-The aim was to limit unnecessary traffic and prevent direct access from the IT network and the DMZ to selected OT systems.
+I tested whether an IT workstation could reach selected OT addresses. Those tests were blocked. I also tested communication from the Historian to the Pump Station PLC, and that connection was allowed by the ACL.
 
-The project also included communication between the Historian in the Waterworks OT network and systems in the Pump Station OT network.
+The tests helped me see how rule order and specific exceptions affect network traffic. They also showed me that a successful ping only confirms the tested IP communication. It does not prove that an industrial service or process is secure.
+
+One point I still need to consider is that the Historian is allowed to communicate with the whole Pump Station OT subnet. The ACL also contains a broad `permit ip any any` rule. These are limitations in the current simulation and areas where the rules could be made more specific.
+
+The full configuration and test results are described in [Network Segmentation and Access Control](./network-segmentation.md).
 
 ## Risk assessment
 
-I identified three main risks in the simulated environment:
+The original elective project used the DREAD method to assess three risks. I have kept that assessment unchanged because it documents the method used in the original project.
 
-1. **Unauthorised access from IT to OT:** An attacker could gain access to systems used to monitor or control water supply processes.
-2. **Compromise of PLC or HMI devices:** This could affect the control or monitoring of the process.
-3. **Weak control of communication between OT networks:** If one device or network area was compromised, the issue could affect other parts of the OT environment.
+I later added a separate assessment using Likelihood × Consequence (5 × 5), based on the method discussed in IT Security Governance. This second assessment is an academic extension; it was not the method used in the original elective project.
 
-Network segmentation and ACL rules were considered relevant security measures. The project also identified the need for other measures, such as access control, monitoring and regular security reviews.
+The three scenarios in the supplementary assessment are:
 
-## Testing and results
+1. An attacker gets unauthorised access to the OT network from IT.
+2. An attacker who already has access to OT tries to manipulate PLC or HMI systems.
+3. An attacker compromises the Historian and tries to use its permitted connection to reach Pump Station OT.
 
-I used ping tests from an IT workstation to check communication with selected OT addresses.
-
-- The tests to 192.168.30.10 and 192.168.40.20 were unsuccessful, with 100% packet loss.
-- A ping test to the DMZ server was successful (4 out of 4).
-- Tests from the DMZ to selected OT systems were unsuccessful (0 out of 4).
-- A ping test from the Historian (192.168.30.30) to the pump station was successful (4 out of 4).
-- I also used the Cisco command 'show access-lists' to check whether the ACL rules had matched traffic.
-
-One communication rule was configured but did not receive a separate negative test. This is a known limitation of the project and should not be treated as fully verified.
+The assessments are based on a fictional case and the information available in the simulation. The scores are provisional and should not be read as measured probabilities or as a real-world risk assessment.
 
 ## Tools and concepts
 
 - Cisco Packet Tracer
 - Router Access Control Lists (ACLs)
-- Ping tests
-- show access-lists
+- Ping tests and `show access-lists`
 - Purdue Model
 - IEC 62443 concepts
-- OT asset management and risk assessment
-
-## Limitations
-
-This was a study project in a simulated environment. Packet Tracer does not represent a complete industrial OT environment or a physical SCADA installation.
-
-The tests only show the results of the selected communication checks in the simulation. They do not prove that a real water supply network would be secure.
-
-The project also showed me that network segmentation is only one part of OT security. Access control, monitoring and regular security reviews are also important.
+- OT asset inventory and risk assessment
 
 ## What I learned
 
-Through this project, I improved my understanding of how OT systems, network architecture and cybersecurity risks are connected.
+This project helped me understand that OT security is not only about separating IT from OT. It is also important to look at communication inside the OT environment and consider what could happen if one component is compromised.
 
-I also learned that it is important to:
-
-- Understand the assets before assessing risks.
-- Control communication between network areas.
-- Test security rules instead of only assuming they work.
-- Record test results and limitations clearly.
-- Combine technical security measures with risk management.
+I also learned to check the actual test results instead of assuming that a configuration works as intended. There are still parts of the simulation that I would like to investigate further, especially the communication allowed from the Historian to the Pump Station network.
 
 ## Sources
 
-The project used the following material as a technical basis:
+The following material was used as background during the project:
 
 - K. Stouffer et al., *Guide to Operational Technology (OT) Security*, NIST SP 800-82 Rev. 3, 2023.
 - Siemens, *Cybersecurity for the Water and Wastewater Industry*.
 - Industrial Defender, *IEC 62443 Zones and Conduits for OT Network Segmentation*.
 
-These sources supported the study work. The network model, tests and risk identification were part of my own elective project.
+These sources provided background for my work. The Packet Tracer model, configuration and tests were part of my elective project.
