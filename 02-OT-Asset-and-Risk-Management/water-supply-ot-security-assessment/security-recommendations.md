@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document presents security recommendations based on the three risks identified in the fictional Solby Vandforsyning study case.
+This document presents security recommendations based on the three risks identified in the fictional Solby Vandforsyning study case. The risk scores shown below distinguish between the original DREAD assessment from the elective project and the later supplementary Likelihood × Consequence assessment.
 
 The recommendations are proposals for improving the simulated environment. They were not all implemented or tested in Cisco Packet Tracer.
 
@@ -24,7 +24,8 @@ The priorities are indicative recommendations for this study case. They are not 
 
 ## R-01 – Unauthorised access from IT to OT networks
 
-**Risk score in the assessment: 7.2**
+**Original DREAD score: 7.2**  
+**Supplementary Likelihood × Consequence score: 9/25**
 
 ### Recommendation 1: Restrict communication between IT, DMZ and OT
 
@@ -61,7 +62,8 @@ This recommendation is a proposed control. Remote access was not modelled or tes
 
 ## R-02 – Unauthorised change or misuse of PLC/HMI
 
-**Risk score in the assessment: 7.4**
+**Original DREAD score: 7.4**  
+**Supplementary Likelihood × Consequence score: 15/25**
 
 ### Recommendation 3: Apply least-privilege access to PLC and HMI systems
 
@@ -97,7 +99,8 @@ Backup and change-management procedures were not implemented or tested in this s
 
 ## R-03 – Unauthorised communication between OT network segments
 
-**Risk score in the assessment: 7.0**
+**Original DREAD score: 7.0**  
+**Supplementary Likelihood × Consequence score: 20/25**
 
 ### Recommendation 5: Restrict communication between Waterworks OT and Pump Station OT
 
