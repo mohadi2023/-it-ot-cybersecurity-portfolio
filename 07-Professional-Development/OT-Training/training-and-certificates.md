@@ -10,7 +10,7 @@ These courses provide additional learning alongside my IT Security studies and p
 
 | Course | Provider | Completion date | Duration | Training type |
 |---|---|---:|---:|---|
-| [IEC62443: Complete Industrial Cybersecurity Guide for OT/ICS](https://www.udemy.com/) | Udemy | 4 November 2026 | 16.5 hours | Online course |
+| IEC62443: Complete Industrial Cybersecurity Guide for OT/ICS | Udemy | 4 November 2026 | 16.5 hours | Online course |
 | ICS Cybersecurity Practices (100W) | Cybersecurity and Infrastructure Security Agency (CISA) | 23 October 2026 | 1 hour | Online course |
 | ICS/SCADA Fundamentals | Cybrary | 29 April 2026 | 2 hours | Online course |
 
