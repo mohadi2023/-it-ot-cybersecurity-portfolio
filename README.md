@@ -25,7 +25,7 @@ I will make it clear what kind of work I share:
 | [04 – OT Threat Analysis](./04-OT-Threat-Analysis/) | OT/ICS threats, cyberattacks and ways to protect systems. |
 | [05 – Governance and Compliance](./05-Governance-and-Compliance/) | Security management, risk, audits, IEC 62443 and NIS2. |
 | [06 – Professional Experience](./06-Professional-Experience/) | Relevant tasks and experience from work and internships. |
-| [07 – Professional Development](./07-Professional-Development/) | Courses, certifications, skills and learning goals. |
+| [07 – Professional Development](./07-Professional-Development/) | Courses, certifications, skills and learning goals. See [completed OT training](./07-Professional-Development/OT-Training/training-and-certificates.md). |
 
 ## How I document my work
 
