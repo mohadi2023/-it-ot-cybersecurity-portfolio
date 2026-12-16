@@ -13,10 +13,11 @@ The relevant IPv4 networks in the tests were:
 | Network area | Subnet / address | Purpose |
 |---|---|---|
 | IT | 192.168.10.0/24 | IT client network |
+| DMZ | 192.168.20.0/24 | Separate network area between IT and OT |
 | Waterworks OT | 192.168.30.0/24 | Waterworks OT systems, including the PLC, HMI and Historian |
 | Pump Station OT | 192.168.40.0/24 | Pump station OT systems |
 
-The DMZ is also part of the simulated network. The screenshots in this section focus on the ACL rules and tests between the IT and OT networks and between the two OT networks.
+The DMZ subnet is included to show the full network layout. The ACL configuration and connectivity tests documented below focus on traffic between the IT and OT networks and between the two OT networks; they do not verify all communication involving the DMZ.
 
 ## 1. Blocking direct IT-to-OT traffic
 
