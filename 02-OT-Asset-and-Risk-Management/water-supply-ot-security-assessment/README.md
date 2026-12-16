@@ -85,6 +85,16 @@ The three scenarios in the supplementary assessment are:
 
 The assessments are based on a fictional case and the information available in the simulation. The scores are provisional and should not be read as measured probabilities or as a real-world risk assessment.
 
+The scores from the two methods are shown below. They use different scales and should not be compared directly.
+
+| Risk | Original DREAD (1–10) | Supplementary Likelihood × Consequence (1–25) |
+|---|---:|---:|
+| R-01 – IT to OT access | 7.2 | 9/25 |
+| R-02 – PLC/HMI manipulation | 7.4 | 15/25 |
+| R-03 – Movement from Waterworks OT to Pump Station OT | 7.0 | 20/25 |
+
+The supplementary scenarios have different starting assumptions. For example, R-03 assumes that the Historian has already been compromised. This should be kept in mind when reading the likelihood scores.
+
 ## Tools and concepts
 
 - Cisco Packet Tracer
