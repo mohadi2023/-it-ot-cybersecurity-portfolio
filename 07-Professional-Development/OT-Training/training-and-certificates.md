@@ -8,11 +8,11 @@ These courses provide additional learning alongside my IT Security studies and p
 
 ## Completed training
 
-| Course | Provider | Completion date | Duration | Training type |
+| Course | Provider | Completion date | Duration | Certificate number |
 |---|---|---:|---:|---|
-| IEC62443: Complete Industrial Cybersecurity Guide for OT/ICS | Udemy | 4 November 2026 | 16.5 hours | Online course |
-| ICS Cybersecurity Practices (100W) | Cybersecurity and Infrastructure Security Agency (CISA) | 23 October 2026 | 1 hour | Online course |
-| ICS/SCADA Fundamentals | Cybrary | 29 April 2026 | 2 hours | Online course |
+| IEC62443: Complete Industrial Cybersecurity Guide for OT/ICS | Udemy | 4 November 2026 | 16.5 hours | `UC-bf188777-cfdd-40db-a14c-83104197a780` |
+| ICS Cybersecurity Practices (100W) | Cybersecurity and Infrastructure Security Agency (CISA) | 23 October 2026 | 1 hour | Not shown on the certificate |
+| ICS/SCADA Fundamentals | Cybrary | 29 April 2026 | 2 hours | `CC-f8721045-d927-4639-a245-f10dd2b68a25` |
 
 **Total documented training time: 19.5 hours.**
 
@@ -25,6 +25,8 @@ These courses provide additional learning alongside my IT Security studies and p
 - Duration: 16.5 hours
 - Focus: Industrial cybersecurity for Operational Technology (OT) and Industrial Control Systems (ICS).
 - Certificate: Course completion certificate.
+- Certificate number: `UC-bf188777-cfdd-40db-a14c-83104197a780`.
+- Certificate verification: [Udemy certificate](https://ude.my/UC-bf188777-cfdd-40db-a14c-83104197a780).
 
 This course was part of my effort to build a foundation in OT/ICS security and become more familiar with the IEC 62443 framework.
 
@@ -34,6 +36,7 @@ This course was part of my effort to build a foundation in OT/ICS security and b
 - Completion date: 23 October 2026
 - Duration: 1 hour
 - Certificate: Certificate of training completion.
+- Certificate number: No certificate number is visible on the certificate provided.
 
 I completed this introductory CISA course to supplement my understanding of cybersecurity practices in Industrial Control Systems.
 
@@ -43,6 +46,7 @@ I completed this introductory CISA course to supplement my understanding of cybe
 - Completion date: 29 April 2026
 - Duration: 2 hours
 - Certificate: Certificate of continuing education completion.
+- Certificate number: `CC-f8721045-d927-4639-a245-f10dd2b68a25`.
 
 This course provided introductory training in ICS/SCADA.
 
