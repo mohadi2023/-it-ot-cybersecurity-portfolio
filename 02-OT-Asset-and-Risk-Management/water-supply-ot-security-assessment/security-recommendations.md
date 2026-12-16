@@ -41,7 +41,7 @@ Possible actions:
 
 **Why this matters:** If an IT workstation is compromised, network restrictions can make it harder for an attacker to reach systems used for monitoring or controlling the water supply.
 
-**Connection to the project:** The simulation showed that selected traffic from the IT network to OT addresses was blocked. However, the ACL configuration also contains a broad `permit ip any any` rule. The complete rule set should therefore be reviewed before concluding that access is restricted to only the required traffic.
+**Connection to the project:** The simulation showed that selected traffic from the IT network to OT addresses was blocked. The ACL also contains a `permit ip any any` rule after the two deny rules. This means that traffic not matched by those deny rules can still be permitted when it reaches this ACL. The rule is applied inbound on the IT-facing router interface, so it should not be described as allowing all traffic everywhere. However, it is broader than a least-privilege rule set. The organisation should identify the traffic that is actually required and replace the broad permit with specific allow rules where practical, followed by testing.
 
 ### Recommendation 2: Control remote and administrative access
 
@@ -108,13 +108,14 @@ Possible actions:
 - Identify which systems need to communicate across the network boundary.
 - Allow only the required source and destination systems.
 - Restrict traffic by protocol and port where possible.
-- Review the Historian exception and confirm that it is required.
-- Remove broad permit rules where they are not needed.
+- Review the Historian exception and confirm which Pump Station systems actually need to receive its traffic.
+- If possible, replace the subnet-wide Historian permit with rules for the specific destination systems and required protocols or ports.
+- Review the final `permit ip any any` rule. Define the required traffic first, then consider replacing the broad permit with specific allow rules. Do not remove it without checking which other traffic currently depends on it.
 - Test both allowed and blocked communication paths after changes.
 
 **Why this matters:** If one OT system is compromised, limiting communication can reduce the opportunities for the issue to spread to another network area.
 
-**Connection to the project:** The ACL allowed communication from the Historian (192.168.30.30) to the Pump Station OT subnet and blocked other traffic from the Waterworks OT subnet according to the configured rule. The Historian communication was tested successfully. However, a separate negative test of the general block rule was not completed. Further testing is therefore needed.
+**Connection to the project:** The ACL allowed communication from the Historian (192.168.30.30) to the Pump Station OT subnet and blocked other traffic from the Waterworks OT subnet according to the configured rule. The Historian communication was tested successfully. However, the permit rule covers the whole Pump Station OT subnet, rather than one specific destination. The ACL also ends with `permit ip any any`, which permits traffic not matched by the earlier rules when it reaches this inbound interface. The rule set therefore does not implement a default-deny approach. A separate negative test of the general block rule was not completed, so further testing is needed.
 
 ### Recommendation 6: Review the Historian's network placement
 
@@ -166,11 +167,12 @@ This supports a better overview of the OT environment and makes it easier to und
 
 For the fictional study case, I would start with the following order:
 
-1. **Review the existing ACL rules.** Check the broad permit statements and make sure only required communication is allowed.
-2. **Complete the missing network tests.** Verify both allowed and blocked traffic between the Waterworks OT and Pump Station OT areas.
-3. **Review access to PLC and HMI systems.** Identify who should be able to monitor, operate and change configurations.
-4. **Document required communication.** Create or maintain a communication matrix for the network areas.
-5. **Consider monitoring, backups and change management.** These controls support detection, recovery and safe maintenance.
+1. **Review the existing ACL rules.** Identify what traffic is required and assess whether the broad `permit ip any any` statements can be replaced with specific allow rules without disrupting necessary communication.
+2. **Narrow the Historian exception.** Confirm the required destinations and services before restricting its access to the Pump Station OT network.
+3. **Complete the missing network tests.** Verify both allowed and blocked traffic between the Waterworks OT and Pump Station OT areas.
+4. **Review access to PLC and HMI systems.** Identify who should be able to monitor, operate and change configurations.
+5. **Document required communication.** Create or maintain a communication matrix for the network areas.
+6. **Consider monitoring, backups and change management.** These controls support detection, recovery and safe maintenance.
 
 This order starts with the network controls already included in the project and then moves towards access management and supporting security processes.
 
