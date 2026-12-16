@@ -15,6 +15,7 @@ The purpose is to connect the risk assessment with practical security measures t
 | High | Restrict and verify communication between IT, DMZ and OT | R-01 |
 | High | Apply least-privilege access to PLC and HMI systems | R-02 |
 | High | Restrict communication between Waterworks OT and Pump Station OT | R-03 |
+| Medium | Review whether the Historian should be placed in a separate, controlled zone | R-03 |
 | Medium | Monitor important OT network traffic and access | R-01, R-02, R-03 |
 | Medium | Manage changes and maintain tested backups of OT configurations | R-02 |
 | Medium | Review access rights and supplier access regularly | R-01, R-02 |
@@ -114,6 +115,23 @@ Possible actions:
 **Why this matters:** If one OT system is compromised, limiting communication can reduce the opportunities for the issue to spread to another network area.
 
 **Connection to the project:** The ACL allowed communication from the Historian (192.168.30.30) to the Pump Station OT subnet and blocked other traffic from the Waterworks OT subnet according to the configured rule. The Historian communication was tested successfully. However, a separate negative test of the general block rule was not completed. Further testing is therefore needed.
+
+### Recommendation 6: Review the Historian's network placement
+
+The organisation should review whether the Historian belongs in the same network segment as the other Waterworks OT systems or whether it would be better placed in a separate, controlled zone.
+
+Possible actions:
+
+- Map which systems send data to the Historian and which systems need to retrieve data from it.
+- Identify the exact destinations, protocols and ports required for these data flows.
+- Consider a separate Historian or data-collection zone if it provides a useful security boundary.
+- Restrict communication into and out of that zone to documented requirements.
+- Where technically and operationally appropriate, use read-only access for systems that only need to view process data.
+- Check that the design still supports reliable monitoring and operation of the water supply.
+
+**Why this matters:** The current simulation allows the Historian to communicate with the entire Pump Station OT subnet. If the Historian were compromised, this permitted network path could give an attacker an opportunity to attempt further access. A separate zone may help limit that exposure, but placing a system in its own zone does not make it secure by itself. The allowed communication paths and access rights still need to be controlled.
+
+This is a design recommendation for further assessment. A separate Historian zone was not implemented or tested in the Packet Tracer project.
 
 ## Recommendations that support all three risks
 
