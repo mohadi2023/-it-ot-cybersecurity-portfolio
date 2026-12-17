@@ -1,0 +1,52 @@
+# TryHackMe – Notable OT/ICS Cyberattacks
+
+## Project overview
+
+This project documents my work through the TryHackMe room [Notable OT/ICS Cyberattacks](https://tryhackme.com/room/notableoticscyberattacks).
+
+The aim is to build my understanding of cybersecurity threats against Operational Technology (OT) and Industrial Control Systems (ICS), and to document any practical exercises I complete in the lab.
+
+This is an ongoing learning project. I will update the documentation as I work through the room.
+
+## Learning objectives
+
+During this lab, I want to:
+
+- Understand common cybersecurity threats and attack paths affecting OT/ICS environments.
+- Learn from documented incidents involving industrial systems and critical infrastructure.
+- Explore the tools, protocols and techniques presented in the practical exercises.
+- Record what I actually tested, observed and learned.
+- Connect the lab findings to OT security concepts such as network segmentation, access control and secure industrial communication.
+
+## Lab information
+
+| Item | Details |
+|---|---|
+| Platform | TryHackMe |
+| Room | Notable OT/ICS Cyberattacks |
+| Room URL | https://tryhackme.com/room/notableoticscyberattacks |
+| Status | In progress |
+
+## Work log
+
+I will add notes here as I complete the room. Each entry will distinguish between:
+
+- **Room content:** Concepts and explanations presented by TryHackMe.
+- **Practical work:** Commands, tools and tests I personally carried out.
+- **Observations:** Results I saw in the lab.
+- **Learning:** What I understood and what I need to investigate further.
+
+## Documentation
+
+The following sections will be added as I progress through the room:
+
+- OT/ICS threat landscape and attack paths.
+- Notable OT/ICS incidents.
+- Practical lab exercises and technical observations.
+- Lessons learned and possible defensive measures.
+
+## Scope and limitations
+
+All practical testing documented here is limited to the authorised TryHackMe lab environment. The results should not be treated as tests of a real industrial control system.
+
+I will not claim that a technique worked or that an exercise was completed unless I have personally carried it out and recorded the result.
