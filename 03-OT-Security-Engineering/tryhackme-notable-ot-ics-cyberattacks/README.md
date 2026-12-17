@@ -6,7 +6,7 @@ This project documents my work through the TryHackMe room [Notable OT/ICS Cybera
 
 The aim is to build my understanding of cybersecurity threats against Operational Technology (OT) and Industrial Control Systems (ICS), and to document any practical exercises I complete in the lab.
 
-This is an ongoing learning project. I will update the documentation as I work through the room.
+I completed the TryHackMe room in December 2026. This portfolio entry will be used to document the topics covered, the practical exercises I worked through and the main things I learned.
 
 ## Learning objectives
 
@@ -25,11 +25,11 @@ During this lab, I want to:
 | Platform | TryHackMe |
 | Room | Notable OT/ICS Cyberattacks |
 | Room URL | https://tryhackme.com/room/notableoticscyberattacks |
-| Status | In progress |
+| Status | Completed – December 2026 |
 
 ## Work log
 
-I will add notes here as I complete the room. Each entry will distinguish between:
+I will add notes here about the work I completed. Each entry will distinguish between:
 
 - **Room content:** Concepts and explanations presented by TryHackMe.
 - **Practical work:** Commands, tools and tests I personally carried out.
