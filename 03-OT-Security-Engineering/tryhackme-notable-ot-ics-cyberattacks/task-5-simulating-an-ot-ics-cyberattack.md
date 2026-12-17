@@ -25,7 +25,7 @@ The first Nmap scan checked the 1,000 most common TCP ports. It showed Telnet on
 
 This showed why relying only on a default port scan can give an incomplete picture of an OT device. The Modbus service was not found by the default scan.
 
-![Nmap scan showing the discovered TCP services](./images/fe7c85d9-d6aa-4e68-9016-9e47d17d761e.webp)
+![Nmap full TCP port scan showing Telnet, Modbus TCP and the HMI service](./images/01-nmap-port-scan.webp)
 
 *Figure 1: Nmap scan of all TCP ports identifying Telnet (23), Modbus TCP (502) and the service later identified as the HMI (54545).*
 
@@ -39,7 +39,7 @@ The `owire` command displayed three temperature sensors. The `io` command could 
 
 This demonstrated that information about an OT process could be available through a remote management interface without an authentication prompt in this simulated environment. Telnet also sends information in plain text.
 
-![ENCO Telnet console and its available commands](./images/bd0fbe46-77d8-4264-bf26-dd7c3b7107bf.webp)
+![ENCO Telnet console showing available controller commands](./images/02-telnet-enco-console.webp)
 
 *Figure 2: The simulated ENCO Telnet console opens without prompting for a username or password and displays commands for inspecting the controller.*
 
@@ -59,7 +59,7 @@ I selected the Modbus protocol module and connected to the target on TCP port 50
 
 The device identity information helped confirm what type of simulated controller was being examined.
 
-![AtomICS device identity information for the ENCO controller](./images/4727ff82-68e5-4e4e-aed6-a54d2f0ce5c0.webp)
+![AtomICS device identity response identifying the ENCO controller](./images/03-atomics-device-identity.webp)
 
 *Figure 3: AtomICS reads the device identity and reports vendor ENCO, product code ENCO-CTRL and firmware revision 1.00.*
 
@@ -98,7 +98,7 @@ The HMI identified the output channels as:
 
 Understanding this mapping was important because it connected the raw Modbus values to the physical process represented by the simulation.
 
-![Modbus register values compared with the heating system HMI](./images/6c754db0-1e72-41d3-be1a-4b10d786be02.webp)
+![Modbus register and coil values mapped to the heating system HMI](./images/04-modbus-register-mapping.webp)
 
 *Figure 4: Modbus register and coil values mapped to the corresponding temperatures, pressure, flow rate, outside temperature and output channels.*
 
@@ -120,7 +120,7 @@ During the simulation, the boiler output switched off while the circulation pump
 
 When the repeated writes were stopped with Ctrl+C, the controller regained control of the output, switched the boiler on again and the building began to warm up.
 
-![Simulated heating system after the repeated Modbus writes](./images/f716d9ab-0c31-483d-b280-f1ee3e6ded44.webp)
+![Heating system HMI showing the boiler switched off and falling temperatures](./images/05-heating-system-impact.webp)
 
 *Figure 5: The HMI shows the boiler ignition output switched off while the simulated floor temperatures have fallen.*
 
