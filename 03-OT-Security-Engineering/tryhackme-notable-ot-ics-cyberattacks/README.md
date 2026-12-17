@@ -38,12 +38,9 @@ I will add notes here about the work I completed. Each entry will distinguish be
 
 ## Documentation
 
-The following sections will be added as I progress through the room:
+- [Task 5 – Simulating an OT/ICS Cyberattack](./task-5-simulating-an-ot-ics-cyberattack.md): practical work covering Nmap discovery, Telnet, Modbus TCP, AtomICS, HMI data mapping and the simulated impact on the heating system.
 
-- OT/ICS threat landscape and attack paths.
-- Notable OT/ICS incidents.
-- Practical lab exercises and technical observations.
-- Lessons learned and possible defensive measures.
+Further sections covering the OT/ICS threat landscape, notable incidents and other room tasks can be added separately.
 
 ## Scope and limitations
 
