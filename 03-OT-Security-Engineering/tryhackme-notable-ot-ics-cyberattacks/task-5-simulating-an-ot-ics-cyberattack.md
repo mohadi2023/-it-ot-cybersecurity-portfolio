@@ -35,6 +35,10 @@ The `owire` command displayed three temperature sensors. The `io` command could 
 
 This demonstrated that information about an OT process could be available through a remote management interface without an authentication prompt in this simulated environment. Telnet also sends information in plain text.
 
+![ENCO Telnet console and its available commands](./images/bd0fbe46-77d8-4264-bf26-dd7c3b7107bf.webp)
+
+*Figure 2: The simulated ENCO Telnet console opens without prompting for a username or password and displays commands for inspecting the controller.*
+
 ## 3. Identifying the controller with AtomICS
 
 The exercise used **AtomICS**, an OT/ICS assessment toolkit installed on the AttackBox.
