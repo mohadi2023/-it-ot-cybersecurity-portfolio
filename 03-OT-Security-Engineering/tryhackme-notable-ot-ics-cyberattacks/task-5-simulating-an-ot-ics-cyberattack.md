@@ -23,7 +23,11 @@ The first Nmap scan checked the 1,000 most common TCP ports. It showed Telnet on
 | 502/TCP | Modbus | Industrial communication service |
 | 54545/TCP | Unknown | Later identified as the web-based HMI |
 
-This showed why relying only on a default port scan can give an incomplete picture of an OT device. The Modbus service was not found by the default scan.\n\n![Nmap scan showing the discovered TCP services](./images/01-nmap-port-scan.jpg)\n\n*Figure 1: Nmap full TCP port scan showing Telnet, Modbus TCP and the HMI web service.*
+This showed why relying only on a default port scan can give an incomplete picture of an OT device. The Modbus service was not found by the default scan.
+
+![Nmap scan showing the discovered TCP services](./images/fe7c85d9-d6aa-4e68-9016-9e47d17d761e.webp)
+
+*Figure 1: Nmap scan of all TCP ports identifying Telnet (23), Modbus TCP (502) and the service later identified as the HMI (54545).*
 
 ## 2. Exploring the Telnet console
 
@@ -53,7 +57,11 @@ I selected the Modbus protocol module and connected to the target on TCP port 50
 | Product code | ENCO-CTRL |
 | Major/minor revision | 1.00 |
 
-The device identity information helped confirm what type of simulated controller was being examined.\n\n![AtomICS device identity information for the ENCO controller](./images/02-atomics-device-identity.jpg)\n\n*Figure 2: AtomICS device identity response identifying the simulated ENCO controller.*
+The device identity information helped confirm what type of simulated controller was being examined.
+
+![AtomICS device identity information for the ENCO controller](./images/4727ff82-68e5-4e4e-aed6-a54d2f0ce5c0.webp)
+
+*Figure 3: AtomICS reads the device identity and reports vendor ENCO, product code ENCO-CTRL and firmware revision 1.00.*
 
 **Safety note:** Active mode can change device states. AtomICS must only be used in an authorised lab or on systems where explicit permission has been granted. It must not be used against real OT/ICS equipment without appropriate authorisation and safeguards.
 
@@ -88,7 +96,11 @@ The HMI identified the output channels as:
 | Coil[3] | Zone 2 valve |
 | Coil[4] | Zone 3 valve |
 
-Understanding this mapping was important because it connected the raw Modbus values to the physical process represented by the simulation.\n\n![Modbus register values compared with the heating system HMI](./images/03-modbus-hmi-mapping.jpg)\n\n*Figure 3: Comparing Modbus register and coil values with the HMI to identify the heating system data points.*
+Understanding this mapping was important because it connected the raw Modbus values to the physical process represented by the simulation.
+
+![Modbus register values compared with the heating system HMI](./images/6c754db0-1e72-41d3-be1a-4b10d786be02.webp)
+
+*Figure 4: Modbus register and coil values mapped to the corresponding temperatures, pressure, flow rate, outside temperature and output channels.*
 
 ## 5. Changing the heating controller state
 
@@ -106,7 +118,11 @@ The lab output recorded:
 
 During the simulation, the boiler output switched off while the circulation pump and zone valves remained on. The system therefore continued circulating water, but without the boiler heating it. The displayed temperatures fell; the room reports that Floor 1 dropped from approximately 19.9 °C to 12.4 °C in under three minutes.
 
-When the repeated writes were stopped with Ctrl+C, the controller regained control of the output, switched the boiler on again and the building began to warm up.\n\n![Simulated heating system after the repeated Modbus writes](./images/04-heating-system-impact.jpg)\n\n*Figure 4: HMI showing the boiler output switched off and the simulated floor temperatures decreasing.*
+When the repeated writes were stopped with Ctrl+C, the controller regained control of the output, switched the boiler on again and the building began to warm up.
+
+![Simulated heating system after the repeated Modbus writes](./images/f716d9ab-0c31-483d-b280-f1ee3e6ded44.webp)
+
+*Figure 5: The HMI shows the boiler ignition output switched off while the simulated floor temperatures have fallen.*
 
 This demonstrated how repeated unauthorised commands can interfere with the normal operation of an industrial process, even without exploiting a software vulnerability or installing malware.
 
